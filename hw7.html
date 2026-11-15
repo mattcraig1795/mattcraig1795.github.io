@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Random Number Exercise</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+            margin: 0;
+        }
+
+        header {
+            background-color: darkblue;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        nav {
+            background-color: darkgray;
+            text-align: center;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 22px;
+        }
+
+        nav a:hover {
+            background-color: lightgray;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: darkblue;
+            color: white;
+            padding: 10px;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        @media (max-width: 499px) {
+            nav a {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>JavaScript Random Number Exercise</h1>
+    </header>
+
+    <nav>
+        <a href="https://www.yahoo.com">Yahoo</a>
+        <a href="https://www.google.com">Google</a>
+        <a href="https://www.facebook.com">Facebook</a>
+    </nav>
+
+    <main>
+
+        <h2>Random Website Generator</h2>
+
+        <p>
+            Click the button to generate a random number between 1 and 10.
+        </p>
+
+        <p>
+            If the number is less than 3, the link goes to Yahoo.
+            If the number is between 3 and 5, it goes to Google.
+            If the number is greater than 5, it goes to Facebook.
+        </p>
+
+        <button onclick="randomWebsite()">Generate Number</button>
+
+        <p id="result"></p>
+
+        <a id="randomLink" class="button" href="#" style="display:none;">
+        </a>
+
+        <script>
+            function randomWebsite() {
+
+                let number = Math.floor(Math.random() * 10);
+                let website;
+                let link;
+
+                if (number < 3) {
+                    website = "Yahoo";
+                    link = "https://www.yahoo.com";
+                }
+                else if (number <= 5) {
+                    website = "Google";
+                    link = "https://www.google.com";
+                }
+                else {
+                    website = "Facebook";
+                    link = "https://www.facebook.com/login/";
+                }
+
+                document.getElementById("result").innerHTML =
+                    "Random Number: " + number;
+                document.getElementById("randomLink").href = link;
+                document.getElementById("randomLink").innerHTML =
+                    "Go to " + website;
+                document.getElementById("randomLink").style.display =
+                    "inline-block";
+            }
+        </script>
+
+        <hr>
+
+        <h2>JavaScript Form Validation</h2>
+
+        <p>Fill out the form below.</p>
+
+        <form onsubmit="return validateForm()">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <br>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <br>
+
+        <label>Age:</label>
+        <input type="number" id="age">
+        <br>
+
+        <button type="submit">Submit</button>
+
+        </form>
+
+        <script>
+            function validateForm() {
+
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+                let age = Number(document.getElementById("age").value);
+
+                if (name == "") {
+                    alert("Please enter your name.");
+                    return false;
+                }
+
+                if (email.includes("@") == false) {
+                    alert("Please enter a valid email.");
+                    return false;
+                }
+
+                if (age <= 0) {
+                    alert("Please enter a valid age.");
+                    return false;
+                }
+
+                alert("Form submitted successfully!");
+                return false;
+                 }
+        </script>
+
+    </main>
+
+</body>
+</html>
