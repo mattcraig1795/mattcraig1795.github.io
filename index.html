@@ -3,20 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Homepage- Slice of Holding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eee0c5;
+            color: #30251f;
+        }
+
+        header {
+            background-color: #32212a;
+            color: #f7ebd0;
+            text-align: center;
+            padding: 28px 15px;
+            border-bottom: 4px solid #c39a4a;
+        }
+
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 46px;
+            margin: 5px 0;
+            color: #f3ce7a;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #f7ebd0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #59323a;
+        }
+
+        nav a {
+            display: block;
+            padding: 16px 28px;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #8e4b42;
+            color: #fff1b6;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 160px;
+            background-color: #59323a;
+            box-shadow: 0 5px 10px #777;
+            z-index: 10;
+        }
+
+        .dropdown:hover .submenu, .dropdown:focus-within .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            padding: 12px 18px;
+            white-space: nowrap;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .box {
+            background-color: #fff9eb;
+            border: 2px solid #b79659;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 4px 10px #c8b797;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #793c35;
+            margin-top: 8px;
+        }
+
+        h3 {
+            font-family: Georgia, serif;
+            color: #793c35;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .notice {
+            background-color: #f5e8c9;
+            border-left: 4px solid #b79659;
+            padding: 12px;
+        }
+
+        .photos {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .photos img {
+            width: calc(50% - 10px);
+            height: 240px;
+            object-fit: cover;
+            border: 3px solid #b79659;
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .photos img:hover {
+            transform: scale(1.04);
+            opacity: 0.85;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #793c35;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #a65c46;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #32212a;
+            color: #f7ebd0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .submenu {
+                display: block;
+                position: static;
+                box-shadow: none;
+                background-color: #774751;
+            }
+
+            .submenu a {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .photos {
+                flex-direction: column;
+            }
+
+            .photos img {
+                width: 100%;
+                height: auto;
+            }
+
+            .box {
+                padding: 18px;
+            }
+        }
+    </style>
 </head>
 <body>
-   <a href="https://mattcraig1795.github.io/about-me.html">About Me</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise1.html">Exercise 1</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise2.html">Exercise 2</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise3.html">Exercise 3</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise4.html">Exercise 4</a><br><br>
-   <a href="https://mattcraig1795.github.io/HW2.html">Homework 2</a><br><br>
-    <a href="https://mattcraig1795.github.io/Exercise5.html">Exercise 5</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise6.html">Exercise 6</a><br><br>
-     <a href="https://mattcraig1795.github.io/HW3.html">Homework 3</a><br><br>
-   <a href="https://mattcraig1795.github.io/Exercise7.html">Exercise 7</a><br><br>
-    <a href="https://mattcraig1795.github.io/HW5.html">Homework 5</a><br><br> 
-    <a href="https://mattcraig1795.github.io/Midterm.html">Midterm</a><br><br> 
+    <header>
+        <h1>Slice of Holding</h1>
+        <p>Roll for Hunger!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+            <a href="menu.html">Menu ▾</a>
+            <div class="submenu">
+                <a href="menu.html#pizzas">Pizzas</a>
+                <a href="menu.html#sides">Sides</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="about.html">About Us ▾</a>
+            <div class="submenu">
+                <a href="about.html#story">Our Story</a>
+                <a href="about.html#hours">Tavern Hours</a>
+            </div>
+        </div>
+
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <div class="box">
+            <h2>Welcome, Adventurer!</h2>
+            <p>Welcome to Slice of Holding, a fantasy themed pizza tavern where
+               the slices are hot and everyone is welcome at the table.
+               Whether you are a brave knight in between adventures, a wizard looking to refill his spell slots, or just really hungry,
+               we have a pizza for you!</p>
+
+            <p class="notice"><b>Tavern Rule #1:</b> Never split the (pizza) party!</p>
+
+            <h3>Legendary Wood-Fired Pizzas</h3>
+            <div class="photos">
+                <img src="pizza1.jpg" alt="Hawaiian pizza with pineapple and ham">
+                <img src="pizza2.jpg" alt="Owlbear's Delight pizza with pepperoni, mushrooms, and ham">
+            </div>
+
+            <p>Gather your party, grab a slice, and check out our menu of
+               delicious creations. No dice roll required.</p>
+            <a class="button" href="menu.html">View the Tavern Menu</a>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; Slice of Holding | Website by Matthew Craig
+    </footer>
 </body>
 </html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Slice of Holding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eee0c5;
+            color: #30251f;
+        }
+
+        header {
+            background-color: #32212a;
+            color: #f7ebd0;
+            text-align: center;
+            padding: 28px 15px;
+            border-bottom: 4px solid #c39a4a;
+        }
+
+      
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 46px;
+            margin: 5px 0;
+            color: #f3ce7a;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #f7ebd0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #59323a;
+        }
+
+        nav a {
+            display: block;
+            padding: 16px 28px;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #8e4b42;
+            color: #fff1b6;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 160px;
+            background-color: #59323a;
+            box-shadow: 0 5px 10px #777;
+            z-index: 10;
+        }
+
+        .dropdown:hover .submenu, .dropdown:focus-within .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            padding: 12px 18px;
+            white-space: nowrap;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .box {
+            background-color: #fff9eb;
+            border: 2px solid #b79659;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 4px 10px #c8b797;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #793c35;
+            margin-top: 8px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .intro {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        button {
+            display: inline-block;
+            background-color: #793c35;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #a65c46;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, textarea {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #b79659;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+        }
+
+        form button {
+            margin-top: 15px;
+        }
+
+        #formResult {
+            color: darkgreen;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #32212a;
+            color: #f7ebd0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .submenu {
+                display: block;
+                position: static;
+                box-shadow: none;
+                background-color: #774751;
+            }
+
+            .submenu a {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Slice of Holding</h1>
+        <p>Roll for Hunger!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+            <a href="menu.html">Menu ▾</a>
+            <div class="submenu">
+                <a href="menu.html#pizzas">Pizzas</a>
+                <a href="menu.html#sides">Sides</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="about.html">About Us ▾</a>
+            <div class="submenu">
+                <a href="about.html#story">Our Story</a>
+                <a href="about.html#hours">Tavern Hours</a>
+            </div>
+        </div>
+
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <div class="box">
+            <h2>Send a Raven</h2>
+            <p class="intro">Have a question for the tavern keeper?</p>
+            <p>Fill out the form below with your name, email, and message.</p>
+
+            <form onsubmit="return validateForm()">
+                <label for="name">Name:</label>
+                <input type="text" id="name">
+
+                <label for="email">Email:</label>
+                <input type="text" id="email">
+
+                <label for="message">Message:</label>
+                <textarea id="message" rows="5"></textarea>
+
+                <button type="submit">Send Raven</button>
+            </form>
+
+            <p id="formResult"></p>
+        </div>
+
+    </main>
+
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+
+            if (name == "") {
+                alert("Please enter your name.");
+                return false;
+            }
+
+            if (email == "" || email.includes("@") == false) {
+                alert("Please enter a valid email.");
+                return false;
+            }
+
+            if (message == "") {
+                alert("Please enter your message.");
+                return false;
+            }
+
+            document.getElementById("formResult").innerHTML =
+                "Your message has been sent! We will get back to you sooon.";
+            return false;
+        }
+    </script>
+
+    <footer>
+        &copy; Slice of Holding | Website by Matthew Craig
+    </footer>
+</body>
+</html>

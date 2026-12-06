@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Slice of Holding</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #eee0c5;
+            color: #30251f;
+        }
+
+        header {
+            background-color: #32212a;
+            color: #f7ebd0;
+            text-align: center;
+            padding: 28px 15px;
+            border-bottom: 4px solid #c39a4a;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 46px;
+            margin: 5px 0;
+            color: #f3ce7a;
+        }
+
+        header p {
+            margin: 5px 0;
+            color: #f7ebd0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #59323a;
+        }
+
+        nav a {
+            display: block;
+            padding: 16px 28px;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #8e4b42;
+            color: #fff1b6;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 160px;
+            background-color: #59323a;
+            box-shadow: 0 5px 10px #777;
+            z-index: 10;
+        }
+
+        .dropdown:hover .submenu, .dropdown:focus-within .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            padding: 12px 18px;
+            white-space: nowrap;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .box {
+            background-color: #fff9eb;
+            border: 2px solid #b79659;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: 0 4px 10px #c8b797;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #793c35;
+            margin-top: 8px;
+        }
+
+        h3 {
+            font-family: Georgia, serif;
+            color: #793c35;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .intro {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #b79659;
+            text-align: left;
+        }
+
+        th {
+            background-color: #59323a;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #32212a;
+            color: #f7ebd0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .submenu {
+                display: block;
+                position: static;
+                box-shadow: none;
+                background-color: #774751;
+            }
+
+            .submenu a {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .box {
+                padding: 18px;
+            }
+
+            th, td {
+                padding: 7px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Slice of Holding</h1>
+        <p>Roll for Hunger!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+            <a href="menu.html">Menu ▾</a>
+            <div class="submenu">
+                <a href="menu.html#pizzas">Pizzas</a>
+                <a href="menu.html#sides">Sides</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="about.html">About Us ▾</a>
+            <div class="submenu">
+                <a href="about.html#story">Our Story</a>
+                <a href="about.html#hours">Tavern Hours</a>
+            </div>
+        </div>
+
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <div class="box">
+            <h2>The Adventurer's Menu</h2>
+            <p class="intro">Every hero needs a good meal before their next quest!</p>
+            <p>Choose your favorite pizza or add a side to complete your feast.</p>
+
+            <h3 id="pizzas">Legendary Pizzas</h3>
+            <table>
+                <tr><th>Pizza</th><th>Description</th><th>Price</th></tr>
+                <tr><td>Hero's Cheese</td><td>Classic cheese and tomato sauce</td><td>$12.00</td></tr>
+                <tr><td>Owlbear's Delight</td><td>Loaded with pepperoni, sausage, and ham</td><td>$14.00</td></tr>
+                <tr><td>Island Enchantment</td><td>Hawaiian pizza with pineapple and ham</td><td>$14.00</td></tr>
+                <tr><td>Dragon's Breath</td><td>Pepperoni, jalapeños, and spicy sauce</td><td>$14.00</td></tr>
+            </table>
+
+            <h3 id="sides">Side Quests</h3>
+            <table>
+                <tr><th>Side</th><th>Price</th></tr>
+                <tr><td>Wizard's Garlic Bread</td><td>$5.00</td></tr>
+                <tr><td>Health Potion (Fountain Drinks)</td><td>$3.00</td></tr>
+                <tr><td>Druid's Salad</td><td>$6.00</td></tr>
+            </table>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; Slice of Holding | Website by Matthew Craig
+    </footer>
+</body>
+</html>
